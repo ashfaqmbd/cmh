@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Crystal Marriage Hall</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .page-header {
+            padding: 150px 0 80px;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), url('images/hero.jpg') center/cover no-repeat;
+            color: var(--white);
+            background-attachment: fixed;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            color: var(--white);
+            margin-bottom: 15px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-color);
+        }
+
+        /* Gallery Grid */
+        .gallery-section {
+            background-color: var(--secondary-color);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-overlay i {
+            color: var(--white);
+            font-size: 2rem;
+            margin-bottom: 10px;
+            transform: translateY(20px);
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-overlay span {
+            color: var(--primary-color);
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            transform: translateY(20px);
+            transition: transform 0.4s ease 0.1s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-item:hover .gallery-overlay i,
+        .gallery-item:hover .gallery-overlay span {
+            transform: translateY(0);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-img {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 8px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .lightbox.active .lightbox-img {
+            transform: scale(1);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: var(--white);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .lightbox-close:hover {
+            color: var(--primary-color);
+            transform: rotate(90deg);
+        }
+
+        .lightbox-caption {
+            position: absolute;
+            bottom: 40px;
+            color: var(--white);
+            font-size: 1.2rem;
+            font-family: var(--font-heading);
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html" style="font-size: 1.5rem;">Crystal <span
+                        style="font-size: 1.1rem; display: block; margin-top: -5px; font-weight: 400; font-family: var(--font-body); letter-spacing: 0;">Marriage
+                        Hall, Hotel & Restaurant</span></a>
+            </div>
+            <button class="hamburger">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="gallery.html" class="active">Gallery</a>
+                <a href="contact.html">Contact</a>
+                <a href="contact.html" class="btn btn-primary" style="color:white;">Book Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container reveal">
+            <h1>Photo Gallery</h1>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> <span>/</span> Gallery
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Selection -->
+    <section class="section-padding gallery-section">
+        <div class="container">
+
+            <div class="section-title reveal">
+                <h2>Moments Preserved</h2>
+                <p>A look into the spectacular events we've hosted</p>
+            </div>
+
+            <div class="gallery-grid">
+                <!-- Using a mix of our named files and random original files for variety -->
+                <div class="gallery-item reveal" data-caption="Wedding Setup">
+                    <img src="images/event1.jpg" alt="Gallery Image">
+                    <div class="gallery-overlay">
+                        <i class="fa-solid fa-expand"></i>
+                        <span>Wedding Setup</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item reveal" data-caption="Grand Stage Design">
+                    <img src="images/stage.jpg" alt="Gallery Image">
+                    <div class="gallery-overlay">
+                        <i class="fa-solid fa-expand"></i>
+                        <span>Grand Stage</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item reveal" data-caption="Luxury Dining Area">
+                    <img src="images/dining.jpg" alt="Gallery Image">
+                    <div class="gallery-overlay">
+                        <i class="fa-solid fa-expand"></i>
+                        <span>Luxury Dining</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item reveal" data-caption="Spacious Hall View">
+                    <img src="images/hall1.jpg" alt="Gallery Image">
+                    <div class="gallery-overlay">
+                        <i class="fa-solid fa-expand"></i>
+                        <span>Spacious Hall</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item reveal" data-caption="Evening Reception">
+                    <img src="images/hall2.jpg" alt="Gallery Image">
+                    <div class="gallery-overlay">
+                        <i class="fa-solid fa-expand"></i>
+                        <span>Evening Reception</span>
+                    </div>
+                </div>
+
+                <!-- Adding some from the original alphanumeric list -->
+                <div class="gallery-item reveal" data-caption="Elegant Decorations">
+                    <img src="images/465797296_9054327104591865_3626657338916045568_n.jpg" alt="Gallery Image">
+                    <div class="gallery-overlay">
+                        <i class="fa-solid fa-expand"></i>
+                        <span>Elegant Decor</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item reveal" data-caption="Bridal Walkway">
+                    <img src="images/465864142_9054916207866288_1427726177511177640_n.jpg" alt="Gallery Image">
+                    <div class="gallery-overlay">
+                        <i class="fa-solid fa-expand"></i>
+                        <span>Bridal Walkway</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item reveal" data-caption="Floral Arrangements">
+                    <img src="images/465864301_9054326767925232_3811297385164803700_n.jpg" alt="Gallery Image">
+                    <div class="gallery-overlay">
+                        <i class="fa-solid fa-expand"></i>
+                        <span>Floral Arrangement</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item reveal" data-caption="Guest Seating">
+                    <img src="images/465905824_9054327814591794_1078982110073488465_n.jpg" alt="Gallery Image">
+                    <div class="gallery-overlay">
+                        <i class="fa-solid fa-expand"></i>
+                        <span>Guest Seating</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item reveal" data-caption="Entrance Lighting">
+                    <img src="images/465915090_9054327121258530_5266159736239680660_n.jpg" alt="Gallery Image">
+                    <div class="gallery-overlay">
+                        <i class="fa-solid fa-expand"></i>
+                        <span>Entrance Lighting</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item reveal" data-caption="Premium Ambiance">
+                    <img src="images/465917586_9054328181258424_6502605371827254516_n.jpg" alt="Gallery Image">
+                    <div class="gallery-overlay">
+                        <i class="fa-solid fa-expand"></i>
+                        <span>Premium Ambiance</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item reveal" data-caption="Corporate Setup">
+                    <img src="images/hero.jpg" alt="Gallery Image">
+                    <div class="gallery-overlay">
+                        <i class="fa-solid fa-expand"></i>
+                        <span>Hall Overview</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <i class="fa-solid fa-xmark lightbox-close" id="lightbox-close"></i>
+        <img src="" alt="Lightbox View" class="lightbox-img" id="lightbox-img">
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3 class="logo" style="margin-bottom: 15px; border:none;">
+                        <span
+                            style="font-family: var(--font-heading); color: var(--primary-color); font-size: 1.8rem; letter-spacing: 1px;">Crystal</span>
+                        <span
+                            style="font-size: 1.1rem; display: block; margin-top: -5px; font-weight: 400; font-family: var(--font-body); letter-spacing: 0; color: var(--white);">Marriage
+                            Hall, Hotel & Restaurant</span>
+                    </h3>
+                    <p>Premium wedding venue and luxury banquet hall setting the standard for elegance in Mandi
+                        Bahauddin.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Phalia Road, Mandi Bahauddin,<br>Punjab, Pakistan</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <span>+92 300 1234567<br>+92 333 7654321</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>info@crystalhall.com<br>bookings@crystalhall.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Crystal Marriage Hall. All Rights Reserved. Designed by <span
+                        style="color:var(--primary-color)">Ashfaq Ahmed</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#" class="back-to-top"><i class="fa-solid fa-arrow-up"></i></a>
+    <script src="js/script.js"></script>
+
+    <!-- Lightbox Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            const closeBtn = document.getElementById('lightbox-close');
+
+            galleryItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const imgSrc = item.querySelector('img').src;
+                    const caption = item.getAttribute('data-caption');
+
+                    lightboxImg.src = imgSrc;
+                    lightboxCaption.innerText = caption;
+                    lightbox.classList.add('active');
+                });
+            });
+
+            closeBtn.addEventListener('click', () => {
+                lightbox.classList.remove('active');
+            });
+
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) {
+                    lightbox.classList.remove('active');
+                }
+            });
+
+            // Close on escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+                    lightbox.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

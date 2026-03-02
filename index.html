@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crystal Marriage Hall | Mandi Bahauddin</title>
+    <meta name="description"
+        content="Experience luxury and elegance at Crystal Marriage Hall. The perfect venue for weddings, parties, and corporate events in Mandi Bahauddin.">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Home Specific Styles */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('images/hero.jpg') center/cover no-repeat;
+            background-attachment: fixed;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+            z-index: 10;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            color: var(--white);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1s ease 0.3s forwards;
+            opacity: 0;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.6s forwards;
+            opacity: 0;
+        }
+
+        /* Intro Section */
+        .intro {
+            background-color: var(--secondary-color);
+        }
+
+        .intro .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .intro-text h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .intro-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .intro-image img {
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-hover);
+            transition: var(--transition);
+        }
+
+        .intro-image img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Highlights */
+        .highlights {
+            background-color: var(--accent-color);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            border-bottom: 4px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        /* Stats */
+        .stats {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('images/stage.jpg') center/cover fixed;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .stat-item h3 {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .stat-item p {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Gallery Preview */
+        .gallery-preview {
+            background-color: var(--secondary-color);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            aspect-ratio: 4/3;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-overlay i {
+            color: var(--white);
+            font-size: 2rem;
+            transform: scale(0);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-item:hover .gallery-overlay i {
+            transform: scale(1);
+        }
+
+        .gallery-btn-wrapper {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background-color: var(--white);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--accent-color);
+            padding: 40px 30px;
+            border-radius: var(--border-radius);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '\201C';
+            font-family: var(--font-heading);
+            font-size: 6rem;
+            color: rgba(212, 175, 55, 0.2);
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            line-height: 1;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .client-info h4 {
+            color: var(--primary-dark);
+        }
+
+        .stars {
+            color: var(--primary-color);
+            margin-top: 5px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background-color: var(--black);
+            color: var(--white);
+            text-align: center;
+            padding: 100px 20px;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .cta-section h2 {
+            color: var(--primary-color);
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+
+            .intro .container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html" style="font-size: 1.5rem;">Crystal <span
+                        style="font-size: 1.1rem; display: block; margin-top: -5px; font-weight: 400; font-family: var(--font-body); letter-spacing: 0;">Marriage
+                        Hall, Hotel & Restaurant</span></a>
+            </div>
+
+            <button class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+                <a href="contact.html" class="btn btn-primary" style="color:white;">Book Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Where Dreams Become Celebrations</h1>
+            <p>Experience the ultimate luxury and elegance in the heart of Mandi Bahauddin.</p>
+            <div class="hero-btns">
+                <a href="contact.html" class="btn btn-primary">Book Your Event</a>
+                <a href="gallery.html" class="btn btn-outline-white">View Gallery</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intro Section -->
+    <section class="section-padding intro reveal">
+        <div class="container">
+            <div class="intro-text">
+                <h2>Welcome to Crystal Marriage Hall</h2>
+                <p>Located on the prestigious Phalia Road in Mandi Bahauddin, Crystal Marriage Hall is the premier
+                    destination for your most memorable events. We blend timeless elegance with modern luxury to create
+                    the perfect backdrop for your celebrations.</p>
+                <p>From grand weddings to intimate corporate gatherings, our dedicated team ensures every detail is
+                    executed flawlessly, allowing you to focus on creating lifelong memories with your loved ones.</p>
+                <br>
+                <a href="about.html" class="btn btn-outline">Discover More</a>
+            </div>
+            <div class="intro-image">
+                <img src="images/hall1.jpg" alt="Crystal Hall Interior">
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlights / Features -->
+    <section class="section-padding highlights">
+        <div class="container relative">
+            <div class="section-title reveal">
+                <h2>Why Choose Us</h2>
+                <p>Premium facilities designed for perfection</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card reveal">
+                    <i class="fa-solid fa-users"></i>
+                    <h3>Spacious Capacity</h3>
+                    <p>Our grand hall accommodates over 1,500 guests comfortably with uninterrupted views.</p>
+                </div>
+                <div class="feature-card reveal" style="transition-delay: 0.1s">
+                    <i class="fa-solid fa-crown"></i>
+                    <h3>Elegant Stage</h3>
+                    <p>Customizable, luxurious stage decorations tailored specifically to your theme.</p>
+                </div>
+                <div class="feature-card reveal" style="transition-delay: 0.2s">
+                    <i class="fa-solid fa-utensils"></i>
+                    <h3>Premium Catering</h3>
+                    <p>Exquisite culinary experiences featuring local and international delicacies.</p>
+                </div>
+                <div class="feature-card reveal" style="transition-delay: 0.3s">
+                    <i class="fa-solid fa-car"></i>
+                    <h3>Secure Parking</h3>
+                    <p>Ample, secure parking facility managed by trained valets for peace of mind.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Animated Stats -->
+    <section class="section-padding stats">
+        <div class="container">
+            <div class="stats-container reveal">
+                <div class="stat-item">
+                    <h3 class="counter" data-target="500">0</h3>
+                    <p>Events Hosted</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter" data-target="1500">0</h3>
+                    <p>Guest Capacity</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter" data-target="15">0</h3>
+                    <p>Years Experience</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter" data-target="100">0</h3>
+                    <p>% Satisfaction</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Preview -->
+    <section class="section-padding gallery-preview">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Glimpses of Luxury</h2>
+                <p>Browse through our beautifully curated events</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item reveal">
+                    <img src="images/hall2.jpg" alt="Hall Setup">
+                    <div class="gallery-overlay">
+                        <i class="fa-solid fa-magnifying-glass-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" style="transition-delay: 0.1s">
+                    <img src="images/stage.jpg" alt="Stage Design">
+                    <div class="gallery-overlay">
+                        <i class="fa-solid fa-magnifying-glass-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" style="transition-delay: 0.2s">
+                    <img src="images/dining.jpg" alt="Dining Area">
+                    <div class="gallery-overlay">
+                        <i class="fa-solid fa-magnifying-glass-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" style="transition-delay: 0.3s">
+                    <img src="images/event1.jpg" alt="Wedding Event">
+                    <div class="gallery-overlay">
+                        <i class="fa-solid fa-magnifying-glass-plus"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-btn-wrapper reveal">
+                <a href="gallery.html" class="btn btn-primary">View Full Gallery</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section-padding testimonials">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Loved By Couples</h2>
+                <p>Read what our happy clients have to say</p>
+            </div>
+
+            <div class="testimonial-grid">
+                <div class="testimonial-card reveal">
+                    <p>"The best marriage hall in Mandi Bahauddin. The decor was exactly as we imagined, and the food
+                        was outstanding. Highly recommended!"</p>
+                    <div class="client-info">
+                        <h4>Ahmad & Fatima</h4>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal" style="transition-delay: 0.1s">
+                    <p>"Crystal Marriage Hall made our corporate event a huge success. The staff was professional and
+                        the atmosphere was very premium."</p>
+                    <div class="client-info">
+                        <h4>Usman Ali</h4>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal" style="transition-delay: 0.2s">
+                    <p>"Spacious, elegant, and perfectly managed. Parking was a breeze and the lighting added so much
+                        magic to our photographs."</p>
+                    <div class="client-info">
+                        <h4>Zainab Malik</h4>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking CTA -->
+    <section class="cta-section reveal">
+        <div class="container">
+            <h2>Ready to Host Your Dream Event?</h2>
+            <p>Our calendar fills up quickly during wedding seasons. Contact us today to check availability and schedule
+                a venue tour.</p>
+            <a href="contact.html" class="btn btn-primary" style="margin-right: 15px;">Check Availability</a>
+            <a href="tel:+923001234567" class="btn btn-outline-white"><i class="fa-solid fa-phone"></i> Call Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3 class="logo" style="margin-bottom: 15px; border:none;">
+                        <span
+                            style="font-family: var(--font-heading); color: var(--primary-color); font-size: 1.8rem; letter-spacing: 1px;">Crystal</span>
+                        <span
+                            style="font-size: 1.1rem; display: block; margin-top: -5px; font-weight: 400; font-family: var(--font-body); letter-spacing: 0; color: var(--white);">Marriage
+                            Hall, Hotel & Restaurant</span>
+                    </h3>
+                    <p>Premium wedding venue and luxury banquet hall setting the standard for elegance in Mandi
+                        Bahauddin.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Phalia Road, Mandi Bahauddin,<br>Punjab, Pakistan</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <span>+92 300 1234567<br>+92 333 7654321</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>info@crystalhall.com<br>bookings@crystalhall.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Crystal Marriage Hall. All Rights Reserved. Designed by <span
+                        style="color:var(--primary-color)">Ashfaq Ahmed</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top"><i class="fa-solid fa-arrow-up"></i></a>
+
+    <!-- Custom Script -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>

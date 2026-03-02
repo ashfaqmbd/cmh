@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Crystal Marriage Hall</title>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .page-header {
+            padding: 150px 0 80px;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), url('images/hero.jpg') center/cover no-repeat;
+            color: var(--white);
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            color: var(--white);
+            margin-bottom: 15px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-color);
+        }
+
+        /* About Section */
+        .about-section {
+            background-color: var(--secondary-color);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .about-images img {
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .about-images img:nth-child(2) {
+            margin-top: 40px;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: var(--black);
+            margin-bottom: 20px;
+        }
+
+        .about-text h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        /* Mission & Vision */
+        .mv-section {
+            background-color: var(--accent-color);
+            padding: 80px 0;
+        }
+
+        .mv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .mv-card {
+            background: var(--white);
+            padding: 50px 40px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .mv-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-images img:nth-child(2) {
+                margin-top: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html" style="font-size: 1.5rem;">Crystal <span
+                        style="font-size: 1.1rem; display: block; margin-top: -5px; font-weight: 400; font-family: var(--font-body); letter-spacing: 0;">Marriage
+                        Hall, Hotel & Restaurant</span></a>
+            </div>
+
+            <button class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html" class="active">About</a>
+                <a href="services.html">Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+                <a href="contact.html" class="btn btn-primary" style="color:white;">Book Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container reveal">
+            <h1>About Us</h1>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> <span>/</span> About
+            </div>
+        </div>
+    </section>
+
+    <!-- About Content -->
+    <section class="section-padding about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-images reveal">
+                    <img src="images/hall1.jpg" alt="Interior View 1">
+                    <img src="images/hall2.jpg" alt="Interior View 2">
+                </div>
+                <div class="about-text reveal" style="transition-delay: 0.2s">
+                    <h3>The Crystal Experience</h3>
+                    <h2>A Legacy of Unforgettable Celebrations</h2>
+                    <p>Founded with the vision to provide Mandi Bahauddin with a truly world-class venue, Crystal
+                        Marriage Hall has been the backdrop to thousands of vows, celebrations, and corporate milestones
+                        over the past decade.</p>
+                    <p>Situated conveniently on Phalia Road, our facility was architecturally designed to blend
+                        traditional elegance with contemporary luxury. The high ceilings, magnificent chandeliers, and
+                        bespoke furnishings create an ambiance of pure sophistication.</p>
+                    <p>What sets us apart is not just our stunning physical space, but our dedicated team of event
+                        professionals. From top-tier chefs to meticulous decorators, our staff works tirelessly behind
+                        the scenes so that you can simply enjoy your special day.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="mv-section">
+        <div class="container">
+            <div class="mv-grid">
+                <div class="mv-card reveal">
+                    <i class="fa-solid fa-eye"></i>
+                    <h2>Our Vision</h2>
+                    <p>To be the most sought-after event destination in Punjab, recognized for our luxurious ambiance,
+                        unparalleled service, and commitment to creating magical moments that last a lifetime.</p>
+                </div>
+                <div class="mv-card reveal" style="transition-delay: 0.2s">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <h2>Our Mission</h2>
+                    <p>We strive to provide an immaculate setting supported by a passionate team, delivering
+                        personalized event solutions that exceed client expectations while maintaining the highest
+                        standards of hospitality.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3 class="logo" style="margin-bottom: 15px; border:none;">
+                        <span
+                            style="font-family: var(--font-heading); color: var(--primary-color); font-size: 1.8rem; letter-spacing: 1px;">Crystal</span>
+                        <span
+                            style="font-size: 1.1rem; display: block; margin-top: -5px; font-weight: 400; font-family: var(--font-body); letter-spacing: 0; color: var(--white);">Marriage
+                            Hall, Hotel & Restaurant</span>
+                    </h3>
+                    <p>Premium wedding venue and luxury banquet hall setting the standard for elegance in Mandi
+                        Bahauddin.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Phalia Road, Mandi Bahauddin,<br>Punjab, Pakistan</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <span>+92 300 1234567<br>+92 333 7654321</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>info@crystalhall.com<br>bookings@crystalhall.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Crystal Marriage Hall. All Rights Reserved. Designed by <span
+                        style="color:var(--primary-color)">Ashfaq Ahmed</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#" class="back-to-top"><i class="fa-solid fa-arrow-up"></i></a>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
